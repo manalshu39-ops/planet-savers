@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="description" content="Planet Savers: Smart Recycling Logistics System for Bahir Dar">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5C3A21">
+<link id="mf" rel="manifest">
+<script>try{document.getElementById("mf").href=location.protocol.indexOf("http")===0?"manifest.webmanifest":URL.createObjectURL(new Blob(["{\"name\": \"Planet Savers \u00b7 SRLS Bahir Dar\", \"short_name\": \"Planet Savers\", \"start_url\": \".\", \"display\": \"standalone\", \"background_color\": \"#FBF3DC\", \"theme_color\": \"#5C3A21\", \"icons\": [{\"src\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEuElEQVR4nO3cMY7UQBRF0QKxEdZARo7IiUlYBWtgFeyAHLEG9kRQktVSz6CZfnb99+rfk8KMXN/X5e6R7DdfP74fwKPeVh8AshEQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkLyrPgAjP3//efl//vb503VHEuRN29f8viqXl+iZVLuATu/mXquSugS0oJt7HUraPKCSbu5tXNK2AZmkc2vLjDYMyDCdW5tltFVA5unc2iajTQIKSufWBhnt8Jfo0HpG8pEfsnegDU7AlLsVBe9A29QzkteSGlDuxJ8TuqK8W1jooF8u63YWtgNtX89IW2NSQFmTVQStNCagoJmeImW9GQGlTPNcEasOCChijhfxX7t7QP4TvJr5BKwDMp/dMs5z8A3IeWrr2U7DNyBEMA3I9oIr5DkTx4A8J+XAcDJ2ARnOyIrbfOwCQhavgNwuL09WUzIKyGou5nxmZRQQErkE5HNJpTCZmEtACGURkMnFFMdhbhYBIVd9QA6XUa7y6dUHhGjFAZVfQBuonSE7ECS8pfUJX358eO6ffn3/u/JI/FU+mep2//pPN/fcSqp6npUdaIxXpnP7I24Zrdc9oAfSuf/xzhmVfYh2uH+J9Zz+exRV8+z7Lezcs+7QUImmAV1xvns2VBNQ7f3rujNd21DJVNvtQFef4277UK+A1pzdVg31CginaxTQyo2hzybUKCBcoSCgki8L67eEkk1o/WzZgSAhIEhaBFT1kbbDR+kWAeE6BAQJAUFCQJAQECQEBAkBQUJAkLQIqOqpiQ5Pa7QICNchIEgKAip5CHf93aTk/rV+tuxAkDQKaOWW0OHj89QoIFyhV0BrNoY+28/oFtC4/uy2qmdUBVT1NqTpunNcW0/JVNvtQNMVZ7rb3jM1DWicfb571jMKA6q9i01nnXWHenhHYo157h9+fMIhnVrdA5oeyIh0psrX/I7qN009J+490YWfB9iBnuBZiae+38JwiuKAHL6LpaudITsQJPUBsQkpyqdXHxCiWQRUfhmFcpibRUDI5RKQw8WUxWRiLgEhlFFAJpdUBJ9ZGQU0nObizGpKXgEhjl1AVpeXIbf52AU0/Gbkw3AyjgENy0mV85yJaUBI4RuQ5wVXxXYavgEN46kt5jwH64CG9+zWMJ+Ae0DDfoKX8l97QEAjYY5XiFh1RkAjZJonSllvTEAjZ6a6oJUmBTSiJvuwrDUWP5n6MM9HWkVZ6UxhO9Ahcdb/F7qi1IBG7MSflLuW1FvYrejbWW46U/AOdMg9B7lHfthhBzoEbUUbpDNtFdBkntE26UwbBjQZZrRZOtO2AU0mGW2ZzrR5QIeSkjbu5tAloMOCkjp0c2gX0OH0klp1c+gb0L1XJdUzl3sEBMkOf4lGIQKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSP4Bk1s0oLjxkxoAAAAASUVORK5CYII=\", \"sizes\": \"192x192\", \"type\": \"image/png\"}, {\"src\": \"data:image/png;base64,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\", \"sizes\": \"512x512\", \"type\": \"image/png\"}]}"],{type:"application/manifest+json"}))}catch(e){}</script>
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEuElEQVR4nO3cMY7UQBRF0QKxEdZARo7IiUlYBWtgFeyAHLEG9kRQktVSz6CZfnb99+rfk8KMXN/X5e6R7DdfP74fwKPeVh8AshEQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkLyrPgAjP3//efl//vb503VHEuRN29f8viqXl+iZVLuATu/mXquSugS0oJt7HUraPKCSbu5tXNK2AZmkc2vLjDYMyDCdW5tltFVA5unc2iajTQIKSufWBhnt8Jfo0HpG8pEfsnegDU7AlLsVBe9A29QzkteSGlDuxJ8TuqK8W1jooF8u63YWtgNtX89IW2NSQFmTVQStNCagoJmeImW9GQGlTPNcEasOCChijhfxX7t7QP4TvJr5BKwDMp/dMs5z8A3IeWrr2U7DNyBEMA3I9oIr5DkTx4A8J+XAcDJ2ARnOyIrbfOwCQhavgNwuL09WUzIKyGou5nxmZRQQErkE5HNJpTCZmEtACGURkMnFFMdhbhYBIVd9QA6XUa7y6dUHhGjFAZVfQBuonSE7ECS8pfUJX358eO6ffn3/u/JI/FU+mep2//pPN/fcSqp6npUdaIxXpnP7I24Zrdc9oAfSuf/xzhmVfYh2uH+J9Zz+exRV8+z7Lezcs+7QUImmAV1xvns2VBNQ7f3rujNd21DJVNvtQFef4277UK+A1pzdVg31CginaxTQyo2hzybUKCBcoSCgki8L67eEkk1o/WzZgSAhIEhaBFT1kbbDR+kWAeE6BAQJAUFCQJAQECQEBAkBQUJAkLQIqOqpiQ5Pa7QICNchIEgKAip5CHf93aTk/rV+tuxAkDQKaOWW0OHj89QoIFyhV0BrNoY+28/oFtC4/uy2qmdUBVT1NqTpunNcW0/JVNvtQNMVZ7rb3jM1DWicfb571jMKA6q9i01nnXWHenhHYo157h9+fMIhnVrdA5oeyIh0psrX/I7qN009J+490YWfB9iBnuBZiae+38JwiuKAHL6LpaudITsQJPUBsQkpyqdXHxCiWQRUfhmFcpibRUDI5RKQw8WUxWRiLgEhlFFAJpdUBJ9ZGQU0nObizGpKXgEhjl1AVpeXIbf52AU0/Gbkw3AyjgENy0mV85yJaUBI4RuQ5wVXxXYavgEN46kt5jwH64CG9+zWMJ+Ae0DDfoKX8l97QEAjYY5XiFh1RkAjZJonSllvTEAjZ6a6oJUmBTSiJvuwrDUWP5n6MM9HWkVZ6UxhO9Ahcdb/F7qi1IBG7MSflLuW1FvYrejbWW46U/AOdMg9B7lHfthhBzoEbUUbpDNtFdBkntE26UwbBjQZZrRZOtO2AU0mGW2ZzrR5QIeSkjbu5tAloMOCkjp0c2gX0OH0klp1c+gb0L1XJdUzl3sEBMkOf4lGIQKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSP4Bk1s0oLjxkxoAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAEuElEQVR4nO3cMY7UQBRF0QKxEdZARo7IiUlYBWtgFeyAHLEG9kRQktVSz6CZfnb99+rfk8KMXN/X5e6R7DdfP74fwKPeVh8AshEQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkBAQJAQECQFBQkCQEBAkBAQJAUFCQJAQECQEBAkBQUJAkLyrPgAjP3//efl//vb503VHEuRN29f8viqXl+iZVLuATu/mXquSugS0oJt7HUraPKCSbu5tXNK2AZmkc2vLjDYMyDCdW5tltFVA5unc2iajTQIKSufWBhnt8Jfo0HpG8pEfsnegDU7AlLsVBe9A29QzkteSGlDuxJ8TuqK8W1jooF8u63YWtgNtX89IW2NSQFmTVQStNCagoJmeImW9GQGlTPNcEasOCChijhfxX7t7QP4TvJr5BKwDMp/dMs5z8A3IeWrr2U7DNyBEMA3I9oIr5DkTx4A8J+XAcDJ2ARnOyIrbfOwCQhavgNwuL09WUzIKyGou5nxmZRQQErkE5HNJpTCZmEtACGURkMnFFMdhbhYBIVd9QA6XUa7y6dUHhGjFAZVfQBuonSE7ECS8pfUJX358eO6ffn3/u/JI/FU+mep2//pPN/fcSqp6npUdaIxXpnP7I24Zrdc9oAfSuf/xzhmVfYh2uH+J9Zz+exRV8+z7Lezcs+7QUImmAV1xvns2VBNQ7f3rujNd21DJVNvtQFef4277UK+A1pzdVg31CginaxTQyo2hzybUKCBcoSCgki8L67eEkk1o/WzZgSAhIEhaBFT1kbbDR+kWAeE6BAQJAUFCQJAQECQEBAkBQUJAkLQIqOqpiQ5Pa7QICNchIEgKAip5CHf93aTk/rV+tuxAkDQKaOWW0OHj89QoIFyhV0BrNoY+28/oFtC4/uy2qmdUBVT1NqTpunNcW0/JVNvtQNMVZ7rb3jM1DWicfb571jMKA6q9i01nnXWHenhHYo157h9+fMIhnVrdA5oeyIh0psrX/I7qN009J+490YWfB9iBnuBZiae+38JwiuKAHL6LpaudITsQJPUBsQkpyqdXHxCiWQRUfhmFcpibRUDI5RKQw8WUxWRiLgEhlFFAJpdUBJ9ZGQU0nObizGpKXgEhjl1AVpeXIbf52AU0/Gbkw3AyjgENy0mV85yJaUBI4RuQ5wVXxXYavgEN46kt5jwH64CG9+zWMJ+Ae0DDfoKX8l97QEAjYY5XiFh1RkAjZJonSllvTEAjZ6a6oJUmBTSiJvuwrDUWP5n6MM9HWkVZ6UxhO9Ahcdb/F7qi1IBG7MSflLuW1FvYrejbWW46U/AOdMg9B7lHfthhBzoEbUUbpDNtFdBkntE26UwbBjQZZrRZOtO2AU0mGW2ZzrR5QIeSkjbu5tAloMOCkjp0c2gX0OH0klp1c+gb0L1XJdUzl3sEBMkOf4lGIQKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSAgIEgKChIAgISBICAgSAoKEgCAhIEgICBICgoSAICEgSP4Bk1s0oLjxkxoAAAAASUVORK5CYII=">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<title>Planet Savers · SRLS Bahir Dar</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.umd.js"></script>
+<style>
+:root{--bg:#FBF3DC;--ink:#2B1A0E;--card:#FFFDF7;--mut:#7A6450;--line:#E6D5B4;--lake:#5C3A21;--leaf:#4D7C0F;--sun:#D97706;--bad:#B91C1C;--water:#BCD3DA;--land:#F1E4C3;--wt:#2F6F85;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#1C130D;--ink:#F6EBDD;--card:#2A1D14;--mut:#BFA98E;--line:#4A3526;--lake:#7A4A28;--leaf:#84CC16;--sun:#F59E0B;--bad:#F87171;--water:#2B4A55;--land:#2E2118;--wt:#8EC3D6}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:'Noto Sans Ethiopic',system-ui,sans-serif;margin:0}
+h1,h2,h3,.hd{font-family:'Bricolage Grotesque','Noto Sans Ethiopic',system-ui,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.btn{background:var(--lake);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;min-height:44px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.bad{background:var(--bad)}.btn.lf{background:#78350F}
+.inp{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;min-height:44px;color:var(--ink)}
+label{font-size:12px;color:var(--mut);display:block;margin:8px 0 3px}
+.chip{white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:8px 12px;font-size:13px;background:var(--card)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@keyframes pu{50%{opacity:.35}}.pulse{animation:pu 1.2s infinite}
+@media print{body *{visibility:hidden}#rc,#rc *,.pr #rp,.pr #rp *{visibility:visible}#rc,.pr #rp{position:absolute;left:0;top:0;width:100%}}
+</style></head>
+<body><div id="root"></div>
+<script>
+const {useState,useEffect,useRef}=React;const html=htm.bind(React.createElement);
+const D={
+sub:["Smart Recycling Logistics · Bahir Dar","ስማርት የመልሶ ጥቅም ሎጂስቲክስ · ባሕር ዳር"],
+r1:["Households","ቤተሰቦች እና አቅራቢዎች"],r2:["Municipal Collector","የከተማው ቆሻሻ ሰብሳቢ"],r3:["Local Cooperatives","የአካባቢ ህብረት ሥራ ማኅበራት"],r4:["Private Recyclers","የግል መልሶ አምራቾች"],r5:["Sanitation Office","የጽዳት ጽ/ቤት"],
+n1:["Citizen","ነዋሪ"],n2:["Fleet","መኪና"],n3:["Scale","ሚዛን"],n4:["Impact","ውጤት"],n5:["Roadmap","ዕቅድ"],
+tip1:["Request a pickup, report overflow, and redeem Green Points.","ማንሳት ይጠይቁ፣ ቆሻሻ ክምችት ያሳውቁ፣ ነጥብዎን ይቀይሩ።"],
+tip2:["Run the optimized route and clear full bins.","የተመቻቸውን መስመር ያስጀምሩ፣ የሞሉ ቢኖችን ያጽዱ።"],
+tip3:["Weigh deliveries and issue verified receipts.","ጭነት ይመዝኑ፣ የተረጋገጠ ደረሰኝ ይስጡ።"],
+tip4:["Check the chain of custody for incoming material.","የሚመጣውን ቁሳቁስ የባለቤትነት ሰንሰለት ይመልከቱ።"],
+tip5:["Track SDG impact and city-wide KPIs.","የSDG ውጤትና የከተማ KPI ይከታተሉ።"],
+go:["Open","ክፈት"],
+req:["Pickup request","የማንሳት ጥያቄ"],mat:["Material","ቁሳቁስ"],grade:["Sorting grade","የመለየት ደረጃ"],ga:["Grade A · Segregated at source","ደረጃ A · ከምንጩ የተለየ"],gb:["Grade B · Mixed","ደረጃ B · የተቀላቀለ"],
+kg:["Estimated weight (kg)","ግምታዊ ክብደት (ኪ.ግ)"],zone:["Zone","ቀበሌ/ዞን"],name:["Supplier name","የአቅራቢ ስም"],send:["Send request","ጥያቄ ላክ"],
+bag:["Single-use plastic bags are excluded (Proclamation 1383/2025)","ነጠላ ጥቅም ላይ የሚውሉ የፕላስቲክ ከረጢቶች አይፈቀዱም (አዋጅ 1383/2025)"],
+pet:["Clean PET","ሃይላንድ"],hdpe:["HDPE Jerrycans","ጀሪካን"],metal:["Scrap Metal","ብረታብረት"],
+rep:["Report waste overflow","የቆሻሻ ክምችት ሪፖርት"],sev:["Severity","ክብደት"],low:["Low","ዝቅተኛ"],med:["Medium","መካከለኛ"],high:["Urgent","አስቸኳይ"],rsend:["Report on map","በካርታ ላይ አሳውቅ"],
+rw:["Green Points & vouchers","የማበረታቻ ነጥብ እና ቫውቸር"],pts:["Green Points","አረንጓዴ ነጥቦች"],redeem:["Redeem","ቀይር"],
+v1:["Mobile airtime 5 ETB","የሞባይል ካርድ 5 ብር"],v2:["Partner discount 10%","የአጋር ቅናሽ 10%"],v3:["Telebirr payout 10 ETB","ቴሌብር ክፍያ 10 ብር"],v4:["CBE Birr payout 10 ETB","ሲቢኢ ብር ክፍያ 10 ብር"],v5:["Awash Bank payout 10 ETB","አዋሽ ባንክ ክፍያ 10 ብር"],pd:["Payment details","የክፍያ መረጃ"],pm:["Preferred payment method","የሚመርጡት የክፍያ ዘዴ"],ph:["Phone number","የስልክ ቁጥር"],ac:["Bank account number","የባንክ አካውንት ቁጥር"],phbad:["Enter a valid number, e.g. 09XXXXXXXX","ትክክለኛ ቁጥር ያስገቡ፣ ለምሳሌ 09XXXXXXXX"],pdnote:["Saved on this device and used on your receipts.","በዚህ መሣሪያ ላይ ይቀመጣል፤ በደረሰኝዎ ላይም ይታያል።"],awash:["Awash Bank","አዋሽ ባንክ"],cl:["Cloud sync (phone to phone)","ስልክ-ለስልክ ማመሳሰል"],cu:["Firebase database URL","የFirebase ዳታቤዝ URL"],cr:["Room code (same on every phone)","የክፍል ኮድ (በሁሉም ስልክ ተመሳሳይ)"],con:["Connect","አገናኝ"],dis:["Disconnect","አቋርጥ"],cs_off:["Not connected","አልተገናኘም"],cs_live:["Live ● synced","ቀጥታ ● ተመሳስሏል"],cs_error:["Connection problem","የግንኙነት ችግር"],clh:["Phones with the same URL and room code share every request, report, receipt and alert.","ተመሳሳይ URL እና የክፍል ኮድ ያላቸው ስልኮች ሁሉ ጥያቄዎችን፣ ሪፖርቶችን፣ ደረሰኞችን እና ማሳወቂያዎችን ይጋራሉ።"],sched:["Pickup date & time","የማንሳት ቀንና ሰዓት"],sms:["Request by SMS","በSMS ጠይቅ"],tg:["Telegram","ቴሌግራም"],photo:["Photo (optional)","ፎቶ (አማራጭ)"],nRem:["Pickup reminder: {0}","የማንሳት ማስታወሻ፡ {0}"],lb:["Zone leaderboard","የዞኖች ደረጃ"],csv:["Download CSV","CSV አውርድ"],prt:["Print report","ሪፖርት አትም"],qr:["Scan to verify chain of custody","የባለቤትነት ሰንሰለትን ለማረጋገጥ ይቃኙ"],
+map:["Live GPS map","የቀጥታ GPS ካርታ"],hub:["Recycling Hub","የመልሶ ጥቅም ማዕከል"],lake:["Lake Tana","ጣና ሐይቅ"],nile:["Blue Nile","ዓባይ"],
+start:["Start GPS route","መስመሩን ጀምር"],pause:["Pause route","መስመሩን አቁም"],resetr:["Reset truck","መኪናውን መልስ"],
+seq:["Optimized sequence","የተመቻቸ ቅደም ተከተል"],saved:["Distance saved","የተቀነሰ ርቀት"],fuel:["Fuel reduction","የነዳጅ ቅነሳ"],eta:["ETA","የሚደርስበት ጊዜ"],
+scale:["IoT load-cell scale","IoT ሚዛን"],read:["Read IoT sensor","ሴንሰር አንብብ"],stab:["Stabilizing…","እየተረጋጋ…"],gross:["Gross weight (kg)","ጠቅላላ ክብደት (ኪ.ግ)"],tare:["Tare / packaging (kg)","የማሸጊያ ክብደት (ኪ.ግ)"],dirt:["Dirt / moisture (%)","ቆሻሻ/እርጥበት (%)"],net:["Net verified weight","የተረጋገጠ የተጣራ ክብደት"],
+link:["Link to request","ከጥያቄ ጋር አያይዝ"],none:["Walk-in supplier","በቦታው የመጣ አቅራቢ"],pay:["Payment method","የክፍያ ዘዴ"],issue:["Lock scale & issue receipt","ሚዛን ቆልፍ እና ደረሰኝ ስጥ"],
+rcpt:["Digital receipt","ዲጂታል ደረሰኝ"],coop:["Cooperative","ህብረት ሥራ ማኅበር"],recy:["Recycler","መልሶ አምራች"],rate:["Rate","ዋጋ"],total:["Total payout","ጠቅላላ ክፍያ"],earned:["Points earned","የተገኙ ነጥቦች"],print:["Print / Save","አትም / አስቀምጥ"],close:["Close","ዝጋ"],voucher:["Voucher","ቫውቸር"],
+base:["Baseline vs SRLS target","መነሻ እና የSRLS ግብ"],col:["Waste collection","የቆሻሻ አሰባሰብ"],rec:["Recycling","መልሶ ጥቅም"],
+tot:["Recycled (kg)","የተመለሰ (ኪ.ግ)"],pout:["Payouts (ETB)","ክፍያዎች (ብር)"],jobs:["Youth jobs","የወጣት ሥራዎች"],coops:["Active cooperatives","ንቁ ማኅበራት"],co2:["CO₂ avoided (kg)","የተቀነሰ CO₂ (ኪ.ግ)"],
+s11:["Sustainable cities: more of Bahir Dar’s waste collected","ዘላቂ ከተሞች፤ ተጨማሪ ቆሻሻ ይሰበሰባል"],s12:["Responsible production: material returns to industry","ኃላፊነት ያለው ምርት፤ ቁሳቁስ ወደ ኢንዱስትሪ ይመለሳል"],s13:["Climate action: emissions avoided, Lake Tana protected","የአየር ንብረት እርምጃ፤ ጣና ሐይቅ ይጠበቃል"],
+led:["Traceability ledger","የክትትል መዝገብ"],all:["All","ሁሉም"],pk:["Pickups","ማንሳቶች"],rc:["Receipts","ደረሰኞች"],is:["Issues","ችግሮች"],sample:["Load sample data","ናሙና ጫን"],reset:["Reset demo","ዳግም አስጀምር"],empty:["Nothing here yet. Send a request or load sample data.","እስካሁን ምንም የለም። ጥያቄ ይላኩ ወይም ናሙና ይጫኑ።"],
+Pending:["Pending","በመጠባበቅ"],Arrived:["Arrived","ደርሷል"],Collected:["Collected","ተሰብስቧል"],Receipted:["Receipted","ደረሰኝ ተሰጥቷል"],Open:["Open","ክፍት"],
+nReq:["New pickup request: {0}","አዲስ የማንሳት ጥያቄ፡ {0}"],nRep:["Overflow reported in {0}","በ{0} የቆሻሻ ክምችት ተዘግቧል"],nArr:["Truck arrived at {0}","መኪናው {0} ደርሷል"],nRc:["Scale locked · receipt {0} issued","ሚዛን ተቆልፏል · ደረሰኝ {0} ተሰጥቷል"],nVc:["Voucher redeemed: {0}","ቫውቸር ተቀይሯል፡ {0}"],
+bell:["Notifications","ማሳወቂያዎች"],allow:["Enable push alerts","ማሳወቂያ ፍቀድ"],rd:["Mark all read","ሁሉንም አንብብ"],
+bz:["Belay Zeleke","በላይ ዘለቀ"],sb:["Sebatamit","ሰባታሚት"],gs:["Gish Abay","ጊሽ አባይ"],
+ph1:["Phase 1 · Pilot & infrastructure","ደረጃ 1 · ሙከራ እና መሠረተ ልማት"],ph2:["Phase 2 · Stakeholder coordination","ደረጃ 2 · የባለድርሻ ቅንጅት"],ph3:["Phase 3 · Operation & incentives","ደረጃ 3 · ሥራ እና ማበረታቻ"],ph4:["Phase 4 · Monitoring & scale-up","ደረጃ 4 · ክትትል እና ማስፋፋት"],
+t11:["Install smart bins and GPS trackers","ስማርት ቢኖችና GPS መከታተያ ይተከል"],t12:["Launch app and dashboard in 3 zones","መተግበሪያና ዳሽቦርድ በ3 ዞኖች ይጀመር"],
+t21:["Train households on sorting","ቤተሰቦች በመለየት ይሠልጠኑ"],t22:["Register informal recyclers and youth co-ops","መደበኛ ያልሆኑ አሰባሳቢዎችና የወጣት ማኅበራት ይመዝገቡ"],
+t31:["Run live dynamic routing","ቀጥታ የመስመር ማመቻቸት ይሥራ"],t32:["Pay via Telebirr, CBE Birr, vouchers","በቴሌብር፣ በሲቢኢ ብር፣ በቫውቸር ይክፈሉ"],
+t41:["Review KPI analytics monthly","KPI ትንተና በየወሩ ይገምገም"],t42:["Expand city-wide across Bahir Dar","በመላው ባሕር ዳር ይስፋፋ"],
+done:["done","ተጠናቋል"],tabs:["Delivered to","ወደ"]
+};
+const MAT={pet:15,hdpe:90,metal:80};
+const cb=c=>c.url.replace(/\/+$/,"")+"/srls/"+encodeURIComponent(c.room||"bahirdar");
+const ZN={bz:{x:80,y:235},sb:{x:215,y:150},gs:{x:325,y:255}};
+const HUB={x:190,y:230};
+const COOP={bz:"Belay Zeleke Youth Co-op",sb:"Sebatamit Recyclers Co-op",gs:"Gish Abay Green Co-op"};
+const RECY={pet:"Tana Plastics Recycling PLC",hdpe:"Tana Plastics Recycling PLC",metal:"Abay Metal Works"};
+const PH=[["ph1","t11","t12"],["ph2","t21","t22"],["ph3","t31","t32"],["ph4","t41","t42"]];
+const KEY="srls_v1";
+const HOTLINE="+251900000000",BOT="PlanetSaversBDR_bot"; // replace with your real SMS hotline and Telegram bot
+const init=()=>({lang:"en",role:1,screen:1,reqs:[],reps:[],rcs:[],notifs:[],pts:0,vch:[],bins:{bz:[62,48],sb:[71,55],gs:[44,83]},tt:0,run:false,done:{},seq:1001,prof:{method:"Telebirr",phone:"",acct:""}});
+const load=()=>{let d={},u={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}try{u=JSON.parse(localStorage.getItem(KEY+"_ui"))||{}}catch(e){}return {...Object.assign(init(),d,u),run:false}};
+const chime=()=>{try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.4);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.4)}catch(e){}};
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)*.04;
+const loop=o=>{let p=HUB,d=0;o.forEach(k=>{d+=dist(p,ZN[k]);p=ZN[k]});return d+dist(p,HUB)};
+function bestRoute(){let rem=["bz","sb","gs"],p=HUB,o=[];while(rem.length){rem.sort((a,b)=>dist(p,ZN[a])-dist(p,ZN[b]));const k=rem.shift();o.push(k);p=ZN[k]}return o}
+const ROUTE=bestRoute(),NAIVE=["bz","gs","sb"];
+const PTS=[HUB,...ROUTE.map(k=>ZN[k]),HUB];
+
+function App(){
+const [S,setS]=useState(load);
+const [banner,setBanner]=useState(null);const [drawer,setDrawer]=useState(false);const [modal,setModal]=useState(null);
+const [f,setF]=useState({mat:"pet",grade:"A",kg:10,zone:"bz",name:"",rz:"bz",sev:"med",when:"",photo:""});
+const [sc,setSc]=useState(()=>({gross:0,tare:0.5,dirt:5,link:"",pay:load().prof.method,reading:false,sup:""}));
+const [flt,setFlt]=useState("all");
+const [cloud,setCloud]=useState(()=>{try{return JSON.parse(localStorage.getItem("srls_cloud"))||{url:"",room:"bahirdar",on:false}}catch(e){return{url:"",room:"bahirdar",on:false}}});
+const [cst,setCst]=useState("off");const setC=p=>setCloud(c=>({...c,...p}));
+const L=S.lang==="en"?0:1;const t=k=>(D[k]||[k,k])[L];
+const ref=useRef(S);ref.current=S;
+const up=p=>setS(s=>({...s,...(typeof p==="function"?p(s):p)}));
+useEffect(()=>{try{const {lang,role,screen,run,...d}=S;const j=JSON.stringify(d);if(localStorage.getItem(KEY)!==j)localStorage.setItem(KEY,j);localStorage.setItem(KEY+"_ui",JSON.stringify({lang,role,screen}))}catch(e){}},[S]);
+useEffect(()=>{const h=e=>{if(e.key!==KEY)return;const n=load();setS(s=>{if(n.notifs.length>s.notifs.length){const m=n.notifs[0];setTimeout(()=>{setBanner(m);chime()},0)}return {...n,lang:s.lang,role:s.role,screen:s.screen,run:s.run}})};window.addEventListener("storage",h);return()=>window.removeEventListener("storage",h)},[]);
+useEffect(()=>{document.documentElement.lang=S.lang==="en"?"en":"am"},[S.lang]);
+useEffect(()=>{if(banner){const x=setTimeout(()=>setBanner(null),4000);return()=>clearTimeout(x)}},[banner]);
+const nt=(k,p)=>{const n={id:Date.now()+Math.random(),k,p,ts:Date.now(),read:false};up(s=>({notifs:[n,...s.notifs].slice(0,50)}));setBanner(n);chime();try{if(window.Notification&&Notification.permission==="granted")new Notification("Planet Savers",{body:D[k][ref.current.lang==="en"?0:1].replace("{0}",p)})}catch(e){}};
+const msg=n=>t(n.k).replace("{0}",D[n.p]?t(n.p):n.p);
+const zn=z=>t(z);
+const stat=s=>t(s);
+// truck simulation
+useEffect(()=>{if(!S.run)return;let tt=ref.current.tt>=4?0:ref.current.tt;
+const id=setInterval(()=>{const pf=Math.floor(tt);tt=Math.min(4,tt+.025);const nf=Math.floor(tt);
+if(nf>pf&&nf>=1&&nf<=3){const z=ROUTE[nf-1];
+up(s=>({reqs:s.reqs.map(r=>r.zone===z&&r.st==="Pending"?{...r,st:"Arrived"}:r),reps:s.reps.map(r=>r.zone===z?{...r,st:"Collected"}:r),bins:{...s.bins,[z]:[6,9]}}));nt("nArr",z)}
+if(tt>=4){up({tt:4,run:false});clearInterval(id);return}
+up({tt})},120);return()=>clearInterval(id)},[S.run]);
+const tp=(()=>{const i=Math.min(3,Math.floor(S.tt)),fr=S.tt-i,a=PTS[i],b=PTS[i+1];return{x:a.x+(b.x-a.x)*fr,y:a.y+(b.y-a.y)*fr}})();
+useEffect(()=>{const id=setInterval(()=>{const now=Date.now(),due=ref.current.reqs.filter(q=>q.when&&!q.rem&&q.st==="Pending"&&new Date(q.when)-now<9e5&&new Date(q.when)-now>-36e5);if(due.length){up(s=>({reqs:s.reqs.map(q=>due.find(d=>d.id===q.id)?{...q,rem:1}:q)}));due.forEach(q=>nt("nRem",q.id+" · "+D[q.zone][ref.current.lang==="en"?0:1]))}},30000);return()=>clearInterval(id)},[]);
+useEffect(()=>{
+try{localStorage.setItem("srls_cloud",JSON.stringify(cloud))}catch(e){}
+if(!cloud.on||!cloud.url){setCst("off");return}
+const base=cb(cloud),sent={};let busy=false,again=false,dead=false,first=true;
+const key=x=>String(x).replace(/[.$#\[\]\/]/g,"_");
+const flat=s=>{const o={};["reqs","reps","rcs","notifs"].forEach(c=>s[c].forEach(it=>{o[c+"/"+key(it.id)]=it}));o.meta={bins:s.bins,tt:s.tt,seq:s.seq,done:s.done};return o};
+const push=()=>{const cur=flat(ref.current),ch={},pend={};for(const k in cur){const j=JSON.stringify(cur[k]);if(sent[k]!==j){ch[k]=cur[k];pend[k]=j}}if(!Object.keys(ch).length)return;fetch(base+".json",{method:"PATCH",body:JSON.stringify(ch)}).then(x=>{if(!x.ok)throw 0;Object.assign(sent,pend);setCst("live")}).catch(()=>setCst("error"))};
+const pull=()=>fetch(base+".json",{cache:"no-store"}).then(x=>{if(!x.ok)throw 0;return x.json()}).then(d=>{
+if(dead)return;if(!d){first=false;return}const s=ref.current;
+const mg=c=>{const m=new Map(),keep=new Set();s[c].forEach(it=>{if(sent[c+"/"+key(it.id)]!==JSON.stringify(it)){m.set(it.id,it);keep.add(it.id)}});Object.values(d[c]||{}).forEach(it=>{if(!keep.has(it.id)){m.set(it.id,it);sent[c+"/"+key(it.id)]=JSON.stringify(it)}});return [...m.values()].sort((a,b)=>b.ts-a.ts)};
+const reqs=mg("reqs"),reps=mg("reps"),rcs=mg("rcs"),notifs=mg("notifs").slice(0,50);
+const lm={bins:s.bins,tt:s.tt,seq:s.seq,done:s.done},pendM=!first&&sent.meta!==JSON.stringify(lm),rm=d.meta||{};
+const meta=pendM?lm:{bins:rm.bins||s.bins,tt:s.run?s.tt:(rm.tt??s.tt),seq:Math.max(s.seq,rm.seq||0),done:rm.done||{}};
+if(!pendM)sent.meta=JSON.stringify(meta);first=false;
+const nn=notifs.filter(n=>!s.notifs.some(o=>o.id===n.id));
+setS(x=>({...x,reqs,reps,rcs,notifs,...meta}));
+if(nn.length){setBanner(nn[0]);chime()}
+}).catch(()=>setCst("error"));
+const sched=()=>{if(busy){again=true;return}busy=true;pull().finally(()=>setTimeout(()=>{busy=false;if(again){again=false;sched()}},600))};
+setCst("connecting");let es;try{es=new EventSource(base+".json");es.addEventListener("put",sched);es.addEventListener("patch",sched);es.onopen=()=>setCst("live");es.onerror=()=>setCst("error")}catch(e){setCst("error")}
+sched();const iv=setInterval(push,700);
+return()=>{dead=true;clearInterval(iv);if(es)es.close()}},[cloud.on,cloud.url,cloud.room]);
+// actions
+const sendReq=()=>{const id="R"+Date.now().toString().slice(-5);up(s=>({reqs:[{id,sup:f.name||"Household",mat:f.mat,grade:f.grade,kg:+f.kg||1,zone:f.zone,st:"Pending",when:f.when,ts:Date.now()},...s.reqs]}));nt("nReq",f.zone)};
+const sendRep=()=>{up(s=>({reps:[{id:"I"+Date.now().toString().slice(-5),zone:f.rz,sev:f.sev,st:"Open",photo:f.photo,ts:Date.now()},...s.reps],bins:{...s.bins,[f.rz]:[97,s.bins[f.rz][1]]}}));nt("nRep",f.rz);setF(x=>({...x,photo:""}))};
+const readIot=()=>{setSc(x=>({...x,reading:true}));let n=0;const id=setInterval(()=>{n++;setSc(x=>({...x,gross:+(Math.random()*40+5).toFixed(2)}));if(n>14){clearInterval(id);setSc(x=>({...x,reading:false}))}},110)};
+const netW=Math.max(0,(+sc.gross-(+sc.tare||0))*(1-(+sc.dirt||0)/100));
+const linked=S.reqs.find(r=>r.id===sc.link);
+const issue=()=>{if(netW<=0)return;const m=linked?linked.mat:"pet",g=linked?linked.grade:"A",z=linked?linked.zone:"bz";
+const rate=MAT[m]*(g==="A"?1:.85),total=Math.round(netW*rate),pts=Math.floor(netW*2);const id="PS-BDR-2026-"+S.seq;
+const rc={id,sup:linked?linked.sup:(sc.sup||"Walk-in"),zone:z,mat:m,coop:COOP[z],recy:RECY[m],net:+netW.toFixed(2),rate,total,pts,pay:sc.pay,phone:S.prof.phone,acct:S.prof.acct,ts:Date.now()};
+up(s=>({rcs:[rc,...s.rcs],seq:s.seq+1,pts:s.pts+pts,reqs:s.reqs.map(r=>r.id===sc.link?{...r,st:"Receipted"}:r)}));nt("nRc",id);setModal(rc)};
+const redeem=(k,c)=>{if(S.pts<c)return;up(s=>({pts:s.pts-c,vch:[{k,ts:Date.now()},...s.vch]}));nt("nVc",t(k))};
+const sample=()=>{const now=Date.now(),zs=["bz","sb","gs"],ms=["pet","hdpe","metal"];let rcs=[],reqs=[];
+for(let i=0;i<5;i++){const z=zs[i%3],m=ms[i%3],net=8+i*6.5,rate=MAT[m];rcs.push({id:"PS-BDR-2026-"+(900+i),sup:"Household "+(i+1),zone:z,mat:m,coop:COOP[z],recy:RECY[m],net,rate,total:Math.round(net*rate),pts:Math.floor(net*2),pay:["Telebirr","CBE Birr","Voucher"][i%3],ts:now-i*36e5})}
+reqs=[{id:"R9001",sup:"Abebech T.",mat:"pet",grade:"A",kg:12,zone:"sb",st:"Pending",ts:now},{id:"R9002",sup:"Mulu K.",mat:"metal",grade:"B",kg:30,zone:"gs",st:"Pending",ts:now}];
+up(s=>({rcs:[...rcs,...s.rcs],reqs:[...reqs,...s.reqs],pts:s.pts+rcs.reduce((a,r)=>a+r.pts,0)}))};
+const ask=()=>{try{Notification.requestPermission()}catch(e){}};
+const unread=S.notifs.filter(n=>!n.read).length;
+const fmt=ts=>new Date(ts).toLocaleString(S.lang==="en"?"en-GB":"am-ET",{hour:"2-digit",minute:"2-digit",day:"2-digit",month:"short"});
+const sel=(v,fn,opts)=>html`<select class="inp" value=${v} onChange=${e=>fn(e.target.value)}>${opts.map(([a,b])=>html`<option key=${a} value=${a}>${b}</option>`)}</select>`;
+const m0=`PS PICKUP ${f.mat.toUpperCase()} ${f.kg}kg ${f.zone.toUpperCase()} ${f.name||""} ${S.prof.phone}`.trim();
+const smsLink=`sms:${HOTLINE}?body=${encodeURIComponent(m0)}`,tgLink=`https://t.me/share/url?url=${encodeURIComponent("https://t.me/"+BOT)}&text=${encodeURIComponent(m0)}`;
+const pick=e=>{const fl=e.target.files[0];if(!fl)return;const im=new Image();im.onload=()=>{const k=Math.min(1,320/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);setF(x=>({...x,photo:c.toDataURL("image/jpeg",.6)}))};im.src=URL.createObjectURL(fl)};
+const lb=["bz","sb","gs"].map(z=>[z,S.rcs.filter(q=>q.zone===z).reduce((a,q)=>a+q.net,0)]).sort((a,b)=>b[1]-a[1]);
+const qr=q=>{try{const c=qrcode(0,"M");c.addData([q.id,q.sup,q.coop,q.recy,q.net+"kg",q.total+"ETB"].join("|"));c.make();return c.createSvgTag({cellSize:3,margin:2})}catch(e){return ""}};
+const PAYS=()=>[["Telebirr","Telebirr"],["CBE Birr","CBE Birr"],["Awash Bank",t("awash")],["Voucher",t("voucher")]];
+const setP=p=>up(s=>({prof:{...s.prof,...p}}));
+const phOk=/^(\+251|0)[79]\d{8}$/.test(S.prof.phone.replace(/\s/g,""));
+const zOpts=["bz","sb","gs"].map(z=>[z,t(z)]);
+const roles=[1,2,3,4,5],tipScreen={1:1,2:2,3:3,4:3,5:4};
+const kg=S.rcs.reduce((a,r)=>a+r.net,0),pay=S.rcs.reduce((a,r)=>a+r.total,0);
+// screens
+const Citizen=()=>html`<div>
+<div class="card"><h2 class="hd text-lg font-extrabold">${t("req")}</h2>
+<div class="text-xs mt-1 p-2 rounded-lg" style=${{background:"rgba(217,119,6,.16)"}}>⚠ ${t("bag")}</div>
+<label>${t("mat")}</label>${sel(f.mat,v=>setF({...f,mat:v}),Object.keys(MAT).map(k=>[k,`${t(k)} · ${MAT[k]} ETB/kg`]))}
+<label>${t("grade")}</label>${sel(f.grade,v=>setF({...f,grade:v}),[["A",t("ga")],["B",t("gb")]])}
+<div class="grid grid-cols-2 gap-2"><div><label>${t("kg")}</label><input class="inp" type="number" min="1" value=${f.kg} onInput=${e=>setF({...f,kg:e.target.value})}/></div><div><label>${t("zone")}</label>${sel(f.zone,v=>setF({...f,zone:v}),zOpts)}</div></div>
+<label>${t("name")}</label><input class="inp" value=${f.name} onInput=${e=>setF({...f,name:e.target.value})}/>
+<label>${t("sched")}</label><input class="inp" type="datetime-local" value=${f.when} onInput=${e=>setF({...f,when:e.target.value})}/>
+<button class="btn lf w-full mt-3" onClick=${sendReq}>${t("send")}</button>
+<div class="grid grid-cols-2 gap-2 mt-2"><a class="btn alt flex items-center justify-center" href=${smsLink}>✉ ${t("sms")}</a><a class="btn alt flex items-center justify-center" target="_blank" rel="noopener" href=${tgLink}>✈ ${t("tg")}</a></div></div>
+<div class="card"><h2 class="hd text-lg font-extrabold">${t("rep")}</h2>
+<div class="grid grid-cols-2 gap-2"><div><label>${t("zone")}</label>${sel(f.rz,v=>setF({...f,rz:v}),zOpts)}</div><div><label>${t("sev")}</label>${sel(f.sev,v=>setF({...f,sev:v}),[["low",t("low")],["med",t("med")],["high",t("high")]])}</div></div>
+<label>${t("photo")}</label><input class="inp" type="file" accept="image/*" capture="environment" onChange=${pick}/>${f.photo&&html`<img src=${f.photo} class="mt-2 rounded-lg h-20"/>`}
+<button class="btn bad w-full mt-3" onClick=${sendRep}>${t("rsend")}</button></div>
+<div class="card"><h2 class="hd text-lg font-extrabold">${t("pd")}</h2>
+<label>${t("pm")}</label>${sel(S.prof.method,v=>{setP({method:v});setSc(x=>({...x,pay:v}))},PAYS())}
+<label>${t("ph")}</label><input class="inp" type="tel" inputmode="tel" placeholder="09XXXXXXXX" value=${S.prof.phone} onInput=${e=>setP({phone:e.target.value})}/>
+${S.prof.phone&&!phOk&&html`<div class="text-xs mt-1" style=${{color:"var(--bad)"}}>${t("phbad")}</div>`}
+<label>${t("ac")}</label><input class="inp" type="text" inputmode="numeric" placeholder="1000XXXXXXXXX" value=${S.prof.acct} onInput=${e=>setP({acct:e.target.value.replace(/[^0-9]/g,"")})}/>
+<div class="text-xs mt-2" style=${{color:"var(--mut)"}}>${t("pdnote")}</div></div>
+<div class="card"><h2 class="hd text-lg font-extrabold">${t("rw")}</h2>
+<div class="text-3xl font-extrabold hd" style=${{color:"var(--lake)"}}>${S.pts} <span class="text-sm font-normal">${t("pts")}</span></div>
+${[["v1",50],["v2",80],["v3",100],["v4",100],["v5",100]].map(([k,c])=>html`<div key=${k} class="flex items-center justify-between py-2 border-t" style=${{borderColor:"var(--line)"}}><span class="text-sm">${t(k)}<br/><span class="text-xs" style=${{color:"var(--mut)"}}>${c} ${t("pts")}</span></span><button class="btn lf" style=${{opacity:S.pts>=c?1:.4}} onClick=${()=>redeem(k,c)}>${t("redeem")}</button></div>`)}</div></div>`;
+const binC=v=>v>80?"var(--bad)":v>55?"var(--sun)":"var(--leaf)";
+const Fleet=()=>html`<div>
+<div class="card" style=${{padding:6}}><svg viewBox="0 0 400 330" class="w-full" role="img" aria-label=${t("map")}>
+<rect width="400" height="330" rx="10" fill="var(--land)"/>
+<path d="M0 0H400V50C340 85 300 60 250 90C200 125 150 95 90 105C50 112 20 90 0 100Z" fill="var(--water)"/>
+<path d="M330 78C350 140 380 170 392 230C396 270 380 300 360 330" stroke="var(--water)" stroke-width="14" fill="none" stroke-linecap="round"/>
+<text x="12" y="40" font-size="12" fill="var(--wt)" font-weight="700">${t("lake")}</text><text x="352" y="200" font-size="10" fill="var(--wt)" transform="rotate(70 352 200)">${t("nile")}</text>
+<polyline points=${PTS.map(p=>p.x+","+p.y).join(" ")} fill="none" stroke="var(--lake)" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x=${HUB.x-11} y=${HUB.y-11} width="22" height="22" rx="4" fill="var(--lake)"/><text x=${HUB.x} y=${HUB.y+26} text-anchor="middle" font-size="9" fill="var(--ink)">${t("hub")}</text>
+${Object.keys(ZN).map(z=>html`<g key=${z}><text x=${ZN[z].x} y=${ZN[z].y-30} text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)">${t(z)}</text>
+${S.bins[z].map((v,i)=>html`<g key=${i}><rect x=${ZN[z].x-22+i*26} y=${ZN[z].y-20} width="18" height="26" rx="3" fill="var(--card)" stroke=${binC(v)} stroke-width="2"/><rect x=${ZN[z].x-20+i*26} y=${ZN[z].y+4-v*.22} width="14" height=${v*.22} fill=${binC(v)}/><text x=${ZN[z].x-13+i*26} y=${ZN[z].y+19} text-anchor="middle" font-size="8" fill="var(--ink)">${v}%</text></g>`)}
+${S.reqs.filter(r=>r.zone===z&&r.st==="Pending").slice(0,3).map((r,i)=>html`<circle key=${r.id} cx=${ZN[z].x-14+i*14} cy=${ZN[z].y+34} r="5" fill="var(--lake)"/>`)}
+${S.reps.filter(r=>r.zone===z&&r.st==="Open").slice(0,2).map((r,i)=>html`<path class="pulse" key=${r.id} d=${`M${ZN[z].x+30+i*12} ${ZN[z].y-8}l7 13h-14z`} fill="var(--bad)"/>`)}</g>`)}
+<g transform=${`translate(${tp.x} ${tp.y})`}><circle r="11" fill="var(--sun)" stroke="var(--ink)" stroke-width="1.5"/><text y="4" text-anchor="middle" font-size="12">🚛</text></g></svg></div>
+<div class="card"><div class="flex gap-2"><button class="btn flex-1" onClick=${()=>up(s=>({run:!s.run,tt:s.tt>=4?0:s.tt}))}>${S.run?"⏸ "+t("pause"):"▶ "+t("start")}</button><button class="btn alt" onClick=${()=>up({run:false,tt:0})}>↺</button></div>
+<div class="mt-3 text-sm"><b>${t("seq")}:</b> ${t("hub")} → ${ROUTE.map(z=>t(z)).join(" → ")} → ${t("hub")}</div>
+<div class="grid grid-cols-3 gap-2 mt-3 text-center">${[[t("saved"),(loop(NAIVE)-loop(ROUTE)).toFixed(1)+" km"],[t("fuel"),Math.round((1-loop(ROUTE)/loop(NAIVE))*100)+"%"],[t("eta"),Math.round(loop(ROUTE)/25*60+30)+" min"]].map(([a,b])=>html`<div key=${a} class="rounded-lg p-2" style=${{background:"var(--bg)"}}><div class="hd font-extrabold text-lg">${b}</div><div class="text-xs" style=${{color:"var(--mut)"}}>${a}</div></div>`)}</div></div>
+<div class="card text-sm">${S.reqs.length===0&&S.reps.length===0?t("empty"):[...S.reqs.map(r=>[r.id,`${r.sup} · ${t(r.mat)} · ${t(r.zone)}${r.when?" · "+r.when.replace("T"," "):""}`,r.st]),...S.reps.map(r=>[r.id,`⚠ ${t(r.zone)} · ${t(r.sev)}`,r.st])].map(([a,b,c])=>html`<div key=${a} class="flex justify-between py-1"><span>${b}</span><b>${stat(c)}</b></div>`)}<div class="mt-2">${S.reps.filter(q=>q.photo).slice(0,4).map(q=>html`<img key=${q.id} src=${q.photo} class="h-16 rounded-lg inline-block mr-2"/>`)}</div></div></div>`;
+const Scale=()=>html`<div>
+<div class="card"><h2 class="hd text-lg font-extrabold">${t("scale")}</h2>
+<div class="rounded-xl text-center py-5 my-2" style=${{background:"#0b1f1d",color:"#7dffb0",fontFamily:"monospace",fontSize:40}}>${(+sc.gross||0).toFixed(2).padStart(5,"0")} kg</div>
+<button class="btn w-full" disabled=${sc.reading} onClick=${readIot}>${sc.reading?t("stab"):"⚖ "+t("read")}</button>
+<div class="grid grid-cols-3 gap-2"><div><label>${t("gross")}</label><input class="inp" type="number" min="0" value=${sc.gross} onInput=${e=>setSc({...sc,gross:e.target.value})}/></div><div><label>${t("tare")}</label><input class="inp" type="number" min="0" value=${sc.tare} onInput=${e=>setSc({...sc,tare:e.target.value})}/></div><div><label>${t("dirt")}</label><input class="inp" type="number" min="0" max="50" value=${sc.dirt} onInput=${e=>setSc({...sc,dirt:e.target.value})}/></div></div>
+<div class="text-sm mt-3 p-3 rounded-lg" style=${{background:"var(--bg)"}}>${(+sc.gross||0).toFixed(2)} − ${(+sc.tare||0).toFixed(2)} − ${sc.dirt}% = <b class="hd text-xl">${netW.toFixed(2)} kg</b><div class="text-xs" style=${{color:"var(--mut)"}}>${t("net")}</div></div>
+<label>${t("link")}</label>${sel(sc.link,v=>setSc({...sc,link:v}),[["",t("none")],...S.reqs.filter(r=>r.st!=="Receipted").map(r=>[r.id,`${r.id} · ${r.sup} · ${t(r.mat)}`])])}
+${!sc.link&&html`<label>${t("name")}</label><input class="inp" value=${sc.sup} onInput=${e=>setSc({...sc,sup:e.target.value})}/>`}
+<label>${t("pay")}</label>${sel(sc.pay,v=>setSc({...sc,pay:v}),PAYS())}
+<button class="btn lf w-full mt-3" style=${{opacity:netW>0?1:.4}} onClick=${issue}>🔒 ${t("issue")}</button></div>
+${S.rcs.slice(0,3).map(r=>html`<button key=${r.id} class="card w-full text-left" onClick=${()=>setModal(r)}><b>${r.id}</b> · ${r.net} kg · ${r.total} ETB<div class="text-xs" style=${{color:"var(--mut)"}}>${t("rcpt")} · ${fmt(r.ts)}</div></button>`)}</div>`;
+const Bar=({l,a,b})=>html`<div class="mb-3"><div class="text-sm mb-1">${l}: ${a}% → <b>${b}%</b></div><div class="h-3 rounded-full relative" style=${{background:"var(--line)"}}><div class="h-3 rounded-full absolute" style=${{width:b+"%",background:"var(--sun)"}}></div><div class="h-3 rounded-full absolute" style=${{width:a+"%",background:"var(--lake)"}}></div></div></div>`;
+const items=[...S.reqs.map(r=>({id:r.id,ty:"pk",tx:`${r.sup} · ${t(r.mat)} · ${r.kg} kg · ${t(r.zone)}`,st:stat(r.st),ts:r.ts})),...S.rcs.map(r=>({id:r.id,ty:"rc",tx:`${r.sup} → ${r.coop} → ${r.recy} · ${r.net} kg · ${r.total} ETB`,st:r.pay,ts:r.ts})),...S.reps.map(r=>({id:r.id,ty:"is",tx:`${t(r.zone)} · ${t(r.sev)}`,st:stat(r.st),ts:r.ts}))].filter(x=>flt==="all"||x.ty===flt).sort((a,b)=>b.ts-a.ts);
+const csv=()=>{const q=v=>'"'+String(v).replace(/"/g,'""')+'"';const rows=[["ID","Type","Detail","Status","Time"],...items.map(x=>[x.id,x.ty,x.tx,x.st,new Date(x.ts).toISOString()])];const b=new Blob(["\ufeff"+rows.map(w=>w.map(q).join(",")).join("\n")],{type:"text/csv"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="planet-savers-ledger.csv";a.click()};
+const prt=()=>{document.body.classList.add("pr");window.print();setTimeout(()=>document.body.classList.remove("pr"),500)};
+const Impact=()=>html`<div id="rp">
+<div class="card"><h2 class="hd text-lg font-extrabold">${t("base")}</h2>
+<${Bar} l=${t("col")} a=${65} b=${85}/><${Bar} l=${t("rec")} a=${15} b=${Math.min(35,Math.round(15+kg/10))}/></div>
+<div class="grid grid-cols-2 gap-2">${[[t("tot"),kg.toFixed(1)],[t("pout"),pay],[t("coops"),3],[t("jobs"),24+S.rcs.length*2],[t("co2"),(kg*1.5).toFixed(1)]].map(([a,b])=>html`<div key=${a} class="card" style=${{marginBottom:0}}><div class="hd text-2xl font-extrabold">${b}</div><div class="text-xs" style=${{color:"var(--mut)"}}>${a}</div></div>`)}</div>
+<div class="card"><h2 class="hd text-lg font-extrabold">☁ ${t("cl")}</h2>
+<label>${t("cu")}</label><input class="inp" type="url" placeholder="https://YOUR-PROJECT-default-rtdb.firebaseio.com" value=${cloud.url} disabled=${cloud.on} onInput=${e=>setC({url:e.target.value.trim()})}/>
+<label>${t("cr")}</label><input class="inp" value=${cloud.room} disabled=${cloud.on} onInput=${e=>setC({room:e.target.value.trim().toLowerCase().replace(/[^a-z0-9_-]/g,"")})}/>
+<button class=${"btn w-full mt-3 "+(cloud.on?"alt":"lf")} onClick=${()=>setC({on:!cloud.on})}>${cloud.on?t("dis"):t("con")}</button>
+<div class="text-sm mt-2 font-semibold" style=${{color:cst==="live"?"var(--leaf)":cst==="error"?"var(--bad)":"var(--mut)"}}>${cst==="connecting"?"…":t("cs_"+cst)}</div>
+<div class="text-xs mt-1" style=${{color:"var(--mut)"}}>${t("clh")}</div></div>
+<div class="card"><h2 class="hd text-lg font-extrabold mb-2">🏆 ${t("lb")}</h2>${lb.map(([z,v],i)=>html`<div key=${z} class="mb-2"><div class="text-sm flex justify-between"><span>${["🥇","🥈","🥉"][i]} ${t(z)}</span><b>${v.toFixed(1)} kg</b></div><div class="h-2 rounded-full" style=${{background:"var(--line)"}}><div class="h-2 rounded-full" style=${{width:v/Math.max(1,lb[0][1])*100+"%",background:"var(--lake)"}}></div></div></div>`)}</div>
+<div class="mt-3">${[["11","s11","#F99D26"],["12","s12","#BF8B2E"],["13","s13","#407F46"]].map(([n,k,c])=>html`<div key=${n} class="card flex gap-3 items-center" style=${{borderLeft:"6px solid "+c}}><b class="hd text-xl">SDG ${n}</b><span class="text-sm">${t(k)}</span></div>`)}</div>
+<div class="card"><h2 class="hd text-lg font-extrabold">${t("led")}</h2>
+<div class="flex gap-2 overflow-x-auto my-2">${[["all","all"],["pk","pk"],["rc","rc"],["is","is"]].map(([a,b])=>html`<button key=${a} class=${"chip "+(flt===a?"on":"")} onClick=${()=>setFlt(a)}>${t(b)}</button>`)}</div>
+<div class="text-xs overflow-x-auto">${items.length===0?html`<p class="py-3 text-sm">${t("empty")}</p>`:html`<table class="w-full" style=${{minWidth:460}}><tbody>${items.map(x=>html`<tr key=${x.id} class="border-t" style=${{borderColor:"var(--line)"}}><td class="py-2 pr-2 font-bold whitespace-nowrap">${x.id}</td><td class="pr-2">${x.tx}</td><td class="whitespace-nowrap">${x.st}</td></tr>`)}</tbody></table>`}</div>
+<div class="flex gap-2 mt-3"><button class="btn alt flex-1" onClick=${csv}>⬇ ${t("csv")}</button><button class="btn alt flex-1" onClick=${prt}>🖨 ${t("prt")}</button></div>
+<div class="flex gap-2 mt-3"><button class="btn lf flex-1" onClick=${sample}>${t("sample")}</button><button class="btn alt flex-1" onClick=${()=>{if(!confirm(t("reset")+"?"))return;const go=()=>{localStorage.removeItem(KEY);setS({...init(),lang:S.lang})};cloud.on&&cloud.url?fetch(cb(cloud)+".json",{method:"DELETE"}).then(go,go):go()}}>${t("reset")}</button></div></div></div>`;
+const Road=()=>{const all=PH.reduce((a,p)=>a+p.length-1,0),dn=Object.values(S.done).filter(Boolean).length;return html`<div>
+<div class="card"><div class="hd font-extrabold text-2xl">${Math.round(dn/all*100)}%</div><div class="h-3 rounded-full mt-2" style=${{background:"var(--line)"}}><div class="h-3 rounded-full" style=${{width:dn/all*100+"%",background:"var(--lake)"}}></div></div></div>
+${PH.map(([p,...ts],i)=>html`<div key=${p} class="card"><h3 class="font-extrabold hd">${t(p)}</h3>${ts.map(k=>html`<label key=${k} class="flex gap-3 items-center py-2 text-sm" style=${{color:"var(--ink)",margin:0}}><input type="checkbox" class="w-5 h-5" checked=${!!S.done[k]} onChange=${()=>up(s=>({done:{...s.done,[k]:!s.done[k]}}))}/><span style=${{textDecoration:S.done[k]?"line-through":"none"}}>${t(k)}</span></label>`)}</div>`)}</div>`};
+const scr=[null,Citizen,Fleet,Scale,Impact,Road][S.screen];
+const rec=modal;
+return html`<div class="max-w-md mx-auto pb-28">
+<header class="sticky top-0 z-20 px-3 py-2" style=${{background:"var(--lake)",color:"#fff",paddingTop:"max(8px,env(safe-area-inset-top,0px))"}}>
+<div class="flex items-center justify-between"><div><div class="hd font-extrabold text-lg leading-tight">🌍 PLANET SAVERS</div><div class="text-[11px] opacity-90">${t("sub")}</div></div>
+<div class="flex gap-2"><button class="rounded-lg px-3 py-2 text-sm font-bold" style=${{background:"rgba(255,255,255,.2)",minHeight:44}} onClick=${()=>up({lang:S.lang==="en"?"am":"en"})}>${S.lang==="en"?"አማ":"EN"}</button>
+<button class="relative rounded-lg px-3 py-2" style=${{background:"rgba(255,255,255,.2)",minHeight:44}} aria-label=${t("bell")} onClick=${()=>setDrawer(true)}>🔔${unread>0&&html`<span class="absolute -top-1 -right-1 text-[10px] font-bold rounded-full px-1.5" style=${{background:"var(--bad)"}}>${unread}</span>`}</button></div></div>
+<div class="flex gap-2 overflow-x-auto mt-2 pb-1">${roles.map(r=>html`<button key=${r} class=${"chip "+(S.role===r?"on":"")} onClick=${()=>up({role:r,screen:tipScreen[r]})}>${t("r"+r)}</button>`)}</div></header>
+${banner&&html`<div class="fixed left-2 right-2 z-40 rounded-xl p-3 text-sm font-semibold shadow-lg" role="status" style=${{top:"calc(env(safe-area-inset-top,0px) + 8px)",background:"var(--ink)",color:"var(--bg)"}}>🔔 ${msg(banner)}</div>`}
+<main class="p-3"><div class="card" style=${{borderLeft:"5px solid var(--sun)"}}><b>${t("r"+S.role)}</b><div class="text-sm">${t("tip"+S.role)}</div></div>${scr()}</main>
+<nav class="fixed bottom-0 left-0 right-0 z-30 border-t" style=${{background:"var(--card)",borderColor:"var(--line)",paddingBottom:"env(safe-area-inset-bottom,0px)"}}><div class="max-w-md mx-auto grid grid-cols-5">${[["🏠",1],["🗺️",2],["⚖️",3],["📊",4],["🧭",5]].map(([i,n])=>html`<button key=${n} class="py-2 text-center" style=${{minHeight:56,color:S.screen===n?"var(--lake)":"var(--mut)",fontWeight:S.screen===n?700:400,borderTop:tipScreen[S.role]===n?"3px solid var(--sun)":"3px solid transparent"}} onClick=${()=>up({screen:n})}><div class="text-xl">${i}</div><div class="text-[11px]">${t("n"+n)}</div></button>`)}</div></nav>
+${drawer&&html`<div class="fixed inset-0 z-50 flex justify-end" style=${{background:"rgba(0,0,0,.4)"}} onClick=${()=>setDrawer(false)}><aside class="w-80 max-w-full h-full overflow-y-auto p-4" style=${{background:"var(--card)",paddingTop:"max(16px,env(safe-area-inset-top,0px))"}} onClick=${e=>e.stopPropagation()}>
+<div class="flex justify-between items-center"><h2 class="hd font-extrabold text-lg">${t("bell")}</h2><button class="btn alt" onClick=${()=>setDrawer(false)}>✕</button></div>
+<div class="flex gap-2 my-3"><button class="btn alt flex-1 text-sm" onClick=${ask}>${t("allow")}</button><button class="btn alt flex-1 text-sm" onClick=${()=>up(s=>({notifs:s.notifs.map(n=>({...n,read:true}))}))}>${t("rd")}</button></div>
+${S.notifs.length===0?html`<p class="text-sm" style=${{color:"var(--mut)"}}>—</p>`:S.notifs.map(n=>html`<div key=${n.id} class="py-2 border-t text-sm" style=${{borderColor:"var(--line)",fontWeight:n.read?400:700}}>${msg(n)}<div class="text-xs" style=${{color:"var(--mut)"}}>${fmt(n.ts)}</div></div>`)}</aside></div>`}
+${rec&&html`<div class="fixed inset-0 z-50 flex items-center justify-center p-3" style=${{background:"rgba(0,0,0,.5)"}}><div class="w-full max-w-sm max-h-full overflow-y-auto rounded-2xl p-4" style=${{background:"var(--card)"}}><div id="rc">
+<div class="hd font-extrabold text-lg">🌍 PLANET SAVERS · ${t("rcpt")}</div><div class="font-bold" style=${{color:"var(--lake)"}}>${rec.id}</div><div class="text-xs mb-2" style=${{color:"var(--mut)"}}>${fmt(rec.ts)}</div>
+${[[t("name"),rec.sup],[t("zone"),t(rec.zone)],[t("coop"),rec.coop],[t("recy"),rec.recy],[t("mat"),t(rec.mat)],[t("net"),rec.net+" kg"],[t("rate"),rec.rate+" ETB/kg"],[t("total"),rec.total+" ETB"],[t("earned"),rec.pts],[t("pay"),rec.pay==="Awash Bank"?t("awash"):rec.pay],...(rec.phone?[[t("ph"),rec.phone]]:[]),...(rec.acct?[[t("ac"),rec.acct]]:[])].map(([a,b])=>html`<div key=${a} class="flex justify-between gap-3 py-1 text-sm border-b" style=${{borderColor:"var(--line)"}}><span style=${{color:"var(--mut)"}}>${a}</span><b class="text-right">${b}</b></div>`)}<div class="flex flex-col items-center mt-3"><div style=${{background:"#fff",padding:6,borderRadius:8}} dangerouslySetInnerHTML=${{__html:qr(rec)}}></div><div class="text-xs mt-1" style=${{color:"var(--mut)"}}>${t("qr")}</div></div></div>
+<div class="flex gap-2 mt-3"><button class="btn flex-1" onClick=${()=>window.print()}>🖨 ${t("print")}</button><button class="btn alt flex-1" onClick=${()=>setModal(null)}>${t("close")}</button></div></div></div>`}
+</div>`}
+ReactDOM.createRoot(document.getElementById("root")).render(React.createElement(App));
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
